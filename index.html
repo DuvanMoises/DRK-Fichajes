@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DRK Esports - Fichaje</title>
+  <style>
+    *{ margin:0; padding:0; box-sizing:border-box; }
+    body{
+      font-family:Arial, sans-serif;
+      background:linear-gradient(135deg,#0f0f0f,#1a001f);
+      color:white; min-height:100vh;
+      display:flex; justify-content:center;
+      align-items:center; padding:20px;
+    }
+    .container{
+      width:100%; max-width:800px;
+      background:#151515; padding:40px;
+      border-radius:20px;
+      box-shadow:0 0 25px rgba(255,0,85,0.4);
+    }
+    h1{ text-align:center; color:#ff0055; margin-bottom:10px; font-size:3rem; }
+    .subtitle{ text-align:center; margin-bottom:30px; color:#cfcfcf; }
+    form{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    .full{ grid-column:1/-1; }
+    .input-box{ display:flex; flex-direction:column; }
+    label{ margin-bottom:8px; }
+    input, select, textarea{
+      padding:14px; border:none; border-radius:12px;
+      background:#222; color:white;
+    }
+    textarea{ min-height:120px; resize:none; }
+    button{
+      grid-column:1/-1; padding:15px; border:none;
+      border-radius:15px;
+      background:linear-gradient(135deg,#ff0055,#8a00ff);
+      color:white; font-weight:bold; cursor:pointer; transition:0.3s;
+    }
+    button:hover{ transform:scale(1.02); }
+    #mensaje{ grid-column:1/-1; text-align:center; }
+    @media(max-width:700px){
+      form{ grid-template-columns:1fr; }
+      h1{ font-size:2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>DRK ESPORTS</h1>
+    <p class="subtitle">Formulario de fichaje para Valorant</p>
+    <form id="drkForm">
+      <div class="input-box">
+        <label>Nombre real</label>
+        <input type="text" placeholder="Tu nombre">
+      </div>
+      <div class="input-box">
+        <label>Discord</label>
+        <input type="text" placeholder="Tu nick">
+      </div>
+      <div class="input-box">
+        <label>Riot ID</label>
+        <input type="text" placeholder="Ej: Moi#LAN">
+      </div>
+      <div class="input-box">
+        <label>Edad</label>
+        <input type="number" placeholder="Edad">
+      </div>
+      <div class="input-box">
+        <label>Rango</label>
+        <select>
+          <option>Hierro</option><option>Bronce</option><option>Plata</option>
+          <option>Oro</option><option>Platino</option><option>Diamante</option>
+          <option>Ascendente</option><option>Inmortal</option><option>Radiante</option>
+        </select>
+      </div>
+      <div class="input-box">
+        <label>Rol principal</label>
+        <select>
+          <option>Duelista</option><option>Iniciador</option>
+          <option>Controlador</option><option>Centinela</option>
+          <option>Flex</option><option>IGL</option>
+        </select>
+      </div>
+      <div class="input-box full">
+        <label>Agentes main</label>
+        <input type="text" placeholder="Jett, Omen, Sova...">
+      </div>
+      <div class="input-box full">
+        <label>¿Por qué quieres entrar a DRK?</label>
+        <textarea placeholder="Escribe aquí..."></textarea>
+      </div>
+      <button type="submit">ENVIAR POSTULACIÓN</button>
+      <p id="mensaje"></p>
+    </form>
+  </div>
+  <script>
+    const form = document.getElementById("drkForm");
+    const mensaje = document.getElementById("mensaje");
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      mensaje.innerHTML = `<div>Gracias por tu postulación a DRK 🔥</div>`;
+      mensaje.style.marginTop = "10px";
+      mensaje.style.color = "#ff0055";
+      mensaje.style.fontWeight = "bold";
+      mensaje.style.fontSize = "20px";
+      form.reset();
+    });
+  </script>
+</body>
+</html>
